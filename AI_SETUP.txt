@@ -1,0 +1,36 @@
+ZYNOV TECHNOLOGIES — LIVE AI ASSISTANT SETUP
+
+What changed
+- Replaced the fixed FAQ replies with a conversational AI chat panel.
+- Added quick-start prompts, chat history, loading state and mobile-friendly layout.
+- Added a Node.js/Express backend that calls the OpenAI Responses API.
+- Kept the existing website, motion effects, goal tabs and image assets.
+- The API key is read only by the backend from .env. It is not sent to the browser.
+
+SETUP (Windows PowerShell, from this project folder)
+
+1. Install Node.js if it is not already installed.
+2. Open this folder in VS Code.
+3. Open Terminal > New Terminal.
+4. Install packages:
+   npm.cmd install
+5. Create your private environment file:
+   Copy-Item .env.example .env
+6. Open .env and replace the placeholder with your API key:
+   OPENAI_API_KEY=your_real_key_here
+   OPENAI_MODEL=gpt-5.5
+   PORT=3000
+7. Start the website and API server:
+   npm.cmd start
+8. Open:
+   http://localhost:3000
+
+IMPORTANT
+- Do not paste your API key into index.html, GitHub, screenshots, or chat messages.
+- Keep .env private. It is excluded by .gitignore.
+- API usage may incur charges on your OpenAI API account.
+- The AI assistant will not work by double-clicking index.html or using a static-only preview. It must be served by this Node server (or a deployed backend).
+- Before public launch, deploy the Node backend to a server and configure HTTPS, usage limits and monitoring.
+- The current backend includes a basic per-IP rate limit. For a public production launch, add stronger abuse controls and review privacy/data-retention requirements.
+
+API reference: https://developers.openai.com/api/docs/quickstart
